@@ -1,6 +1,10 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 
+/* =========================
+   1. GLOBAL SETTINGS
+========================= */
+
 :root {
   --bg: #080a0f;
   --panel: #111621;
@@ -26,6 +30,7 @@ body {
   color: var(--text);
   font-family: Manrope, Arial, sans-serif;
   line-height: 1.7;
+  overflow-x: hidden;
 }
 
 ::selection {
@@ -33,7 +38,9 @@ body {
   color: #080a0f;
 }
 
-/* NAVIGATION */
+/* =========================
+   2. NAVIGATION
+========================= */
 
 .nav {
   height: 76px;
@@ -44,7 +51,7 @@ body {
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  background: rgba(8, 10, 15, 0.9);
+  background: rgba(8,10,15,.92);
   backdrop-filter: blur(16px);
   z-index: 10;
 }
@@ -69,15 +76,17 @@ nav {
 nav a {
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.9rem;
-  transition: 0.3s;
+  font-size: .9rem;
+  transition: .3s;
 }
 
 nav a:hover {
   color: var(--accent);
 }
 
-/* HERO */
+/* =========================
+   3. MAIN LAYOUT
+========================= */
 
 main {
   max-width: 1100px;
@@ -85,48 +94,144 @@ main {
   padding: 0 7%;
 }
 
+/* =========================
+   4. HERO SECTION
+========================= */
+
 .hero {
   min-height: 78vh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 80px 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 45px;
+  padding: 75px 0;
   position: relative;
 }
 
 .hero::before {
   content: "";
   position: absolute;
-  width: 280px;
-  height: 280px;
+  width: 300px;
+  height: 300px;
   background: var(--accent);
-  opacity: 0.09;
+  opacity: .10;
   filter: blur(110px);
   right: 5%;
-  top: 25%;
+  top: 20%;
   pointer-events: none;
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow,
 small {
-  font: 500 0.75rem 'DM Mono', monospace;
-  letter-spacing: 0.13em;
+  font: 500 .75rem 'DM Mono', monospace;
+  letter-spacing: .13em;
   color: var(--accent);
 }
 
 h1 {
-  font-size: clamp(2.8rem, 8vw, 5.8rem);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
   line-height: 1.08;
-  letter-spacing: -0.06em;
+  letter-spacing: -.06em;
   margin: 18px 0;
 }
 
 .intro {
   max-width: 620px;
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
+
+/* =========================
+   5. 3D PROFILE PHOTO
+========================= */
+
+.hero-image {
+  width: 280px;
+  height: 350px;
+  flex: 0 0 280px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  border-radius: 22px;
+  background: var(--panel);
+
+  box-shadow:
+    0 20px 45px rgba(0,0,0,.5),
+    0 0 25px rgba(255,138,50,.3);
+
+  transform-style: preserve-3d;
+  animation: ajitFloat 4s ease-in-out infinite;
+  transition: box-shadow .4s ease;
+  z-index: 1;
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.18),
+    transparent 40%,
+    rgba(255,138,50,.10)
+  );
+  pointer-events: none;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.02) translateZ(15px);
+}
+
+/* Floating animation */
+
+@keyframes ajitFloat {
+  0%, 100% {
+    transform: perspective(1000px)
+      translateY(0)
+      rotateY(-6deg)
+      rotateX(2deg);
+  }
+
+  50% {
+    transform: perspective(1000px)
+      translateY(-14px)
+      rotateY(6deg)
+      rotateX(-2deg);
+  }
+}
+
+/* 3D hover */
+
+@media (hover: hover) {
+  .hero-image:hover {
+    animation-play-state: paused;
+    transform: perspective(1000px)
+      rotateY(-12deg)
+      rotateX(8deg)
+      scale(1.05);
+
+    box-shadow:
+      0 25px 55px rgba(0,0,0,.5),
+      0 0 45px rgba(255,138,50,.45);
+  }
+}
+
+/* =========================
+   6. BUTTONS
+========================= */
 
 .cta {
   display: inline-block;
@@ -137,17 +242,19 @@ h1 {
   color: var(--text);
   text-decoration: none;
   font-weight: 700;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .cta:hover {
   background: var(--accent);
   color: #080a0f;
-  box-shadow: 0 0 25px rgba(255, 138, 50, 0.25);
+  box-shadow: 0 0 25px rgba(255,138,50,.3);
   transform: translateY(-3px);
 }
 
-/* SECTIONS */
+/* =========================
+   7. GENERAL SECTIONS
+========================= */
 
 .section {
   padding: 80px 0;
@@ -155,9 +262,9 @@ h1 {
 }
 
 .section h2 {
-  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-size: clamp(1.8rem,4vw,3rem);
   line-height: 1.2;
-  letter-spacing: -0.04em;
+  letter-spacing: -.04em;
   margin: 12px 0 20px;
 }
 
@@ -167,7 +274,9 @@ h1 {
   margin-bottom: 12px;
 }
 
-/* SKILLS */
+/* =========================
+   8. SKILLS
+========================= */
 
 .tags {
   display: flex;
@@ -181,8 +290,8 @@ h1 {
   border: 1px solid var(--border);
   padding: 9px 16px;
   border-radius: 30px;
-  font-size: 0.85rem;
-  transition: 0.3s;
+  font-size: .85rem;
+  transition: .3s;
 }
 
 .tags span:hover {
@@ -191,27 +300,29 @@ h1 {
   transform: translateY(-3px);
 }
 
-/* PROJECT CARDS */
+/* =========================
+   9. PROJECT CARDS
+========================= */
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2,1fr);
   gap: 18px;
   margin-top: 30px;
 }
 
 .cards article {
-  background: linear-gradient(145deg, #151b28, #0e121b);
+  background: linear-gradient(145deg,#151b28,#0e121b);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 28px;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .cards article:hover {
   transform: translateY(-6px);
   border-color: var(--accent);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 35px rgba(0,0,0,.3);
 }
 
 .cards h3 {
@@ -221,28 +332,35 @@ h1 {
 
 .cards p {
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: .92rem;
 }
 
-/* CONTACT */
+/* =========================
+   10. CONTACT
+========================= */
 
 .contact {
   padding-bottom: 100px;
 }
 
-/* FOOTER */
+/* =========================
+   11. FOOTER
+========================= */
 
 footer {
   text-align: center;
   padding: 28px 15px;
   color: #7e8798;
   border-top: 1px solid var(--border);
-  font-size: 0.85rem;
+  font-size: .85rem;
 }
 
-/* MOBILE RESPONSIVE */
+/* =========================
+   12. MOBILE RESPONSIVE
+========================= */
 
 @media (max-width: 700px) {
+
   .nav {
     padding: 0 5%;
   }
@@ -252,19 +370,34 @@ footer {
   }
 
   nav a {
-    font-size: 0.75rem;
+    font-size: .75rem;
   }
 
   main {
     padding: 0 6%;
   }
 
-  .cards {
-    grid-template-columns: 1fr;
+  .hero {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: left;
+    gap: 35px;
+    min-height: auto;
+    padding: 55px 0 70px;
   }
 
-  .hero {
-    min-height: 68vh;
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-image {
+    width: 250px;
+    height: 310px;
+    flex: 0 0 310px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
   }
 
   .section {
@@ -278,167 +411,20 @@ footer {
   }
 
   nav a {
-    font-size: 0.68rem;
+    font-size: .68rem;
   }
 }
 
-/* PROFILE HERO LAYOUT */
-
-.hero {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 45px;
-  min-height: 78vh;
-}
-
-.hero-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.hero-image {
-  flex: 0 0 300px;
-  width: 300px;
-  height: 380px;
-  border: 2px solid var(--accent);
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 0 40px rgba(255, 138, 50, 0.15);
-}
-
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-@media (max-width: 700px) {
-  .hero {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 30px;
-  }
-
-  .hero-image {
-    width: min(100%, 280px);
-    height: 320px;
-    flex-basis: auto;
-    align-self: center;
-  }
-}
-
-/* 3D ANIMATED PROFILE PHOTO */
-
-.hero-image {
-  width: 280px;
-  height: 350px;
-  flex: 0 0 280px;
-  overflow: hidden;
-  border: 2px solid var(--accent);
-  border-radius: 22px;
-  position: relative;
-  perspective: 1000px;
-  transform-style: preserve-3d;
-  box-shadow:
-    0 15px 40px rgba(0,0,0,0.5),
-    0 0 25px rgba(255,138,50,0.25);
-  animation: floatPhoto 4s ease-in-out infinite;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center 35%;
-  border-radius: 20px;
-  transform: translateZ(20px);
-}
-
-/* FLOATING EFFECT */
-
-@keyframes floatPhoto {
-  0%, 100% {
-    transform: translateY(0) rotateY(-5deg);
-  }
-  50% {
-    transform: translateY(-12px) rotateY(5deg);
-  }
-}
-
-/* 3D HOVER EFFECT */
-
-@media (hover: hover) {
-  .hero-image:hover {
-    transform: perspective(1000px)
-      rotateY(-12deg) rotateX(5deg) scale(1.04);
-    box-shadow:
-      0 25px 50px rgba(0,0,0,0.5),
-      0 0 40px rgba(255,138,50,0.45);
-  }
-}
-
-@media (max-width: 700px) {
-  .hero-image {
-    width: 250px;
-    height: 310px;
-    flex: 0 0 310px;
-    align-self: center;
-  }
-}
-
-/* ACCESSIBILITY */
+/* =========================
+   13. ACCESSIBILITY
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-image {
-    animation: none;
-  }
-}
-
-/* FORCE PROFILE PHOTO 3D EFFECT */
-
-.hero-image {
-  width: 260px !important;
-  height: 320px !important;
-  flex: 0 0 320px !important;
-  overflow: hidden !important;
-  border: 3px solid #ff8a32 !important;
-  border-radius: 22px !important;
-  animation: ajitFloat 3s ease-in-out infinite !important;
-  box-shadow: 0 15px 35px rgba(255,138,50,.35) !important;
-  transition: transform .4s ease !important;
-}
-
-.hero-image img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center 45% !important;
-}
-
-@keyframes ajitFloat {
-  0%, 100% {
-    transform: translateY(0) rotateY(-7deg);
-  }
-  50% {
-    transform: translateY(-15px) rotateY(7deg);
-  }
-}
-
-.hero-image:hover {
-  transform: perspective(800px) rotateY(-12deg) scale(1.05);
-  box-shadow: 0 20px 50px rgba(255,138,50,.5) !important;
-}
-
-@media(max-width:700px) {
-  .hero-image {
-    width: 250px !important;
-    height: 310px !important;
-    flex-basis: 310px !important;
-    align-self: center !important;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
