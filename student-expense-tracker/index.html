@@ -1,1 +1,86 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <a class="logo" href="#">ST<span>.</span></a>
+      <span class="tag">STUDENT FINANCE TOOL</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">TAKE CONTROL OF YOUR MONEY</p>
+      <h1>Student Expense<br><span>Tracker.</span></h1>
+      <p>Track your daily spending. Make every rupee count.</p>
+    </section>
+
+    <section class="budget">
+      <label for="budget">Monthly Budget (NPR)</label>
+      <div class="budget-row">
+        <input id="budget" type="number" min="0" placeholder="10000">
+        <button id="save-budget">Save</button>
+      </div>
+    </section>
+
+    <section class="summary">
+      <div class="card">
+        <p>Total Spent</p>
+        <h2 id="total-spent">Rs. 0</h2>
+      </div>
+      <div class="card">
+        <p>Remaining</p>
+        <h2 id="remaining">Rs. 0</h2>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">NEW RECORD</p>
+      <h2>Add an Expense</h2>
+
+      <form id="expense-form">
+        <label for="title">Expense Name</label>
+        <input id="title" type="text" placeholder="e.g. Lunch" required>
+
+        <label for="amount">Amount (NPR)</label>
+        <input id="amount" type="number" min="1" placeholder="250" required>
+
+        <label for="category">Category</label>
+        <select id="category">
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Study</option>
+          <option>Personal</option>
+          <option>Other</option>
+        </select>
+
+        <label for="date">Date</label>
+        <input id="date" type="date" required>
+
+        <button class="add-btn" type="submit">+ Add Expense</button>
+        <p id="form-message"></p>
+      </form>
+    </section>
+
+    <section class="panel history">
+      <div class="history-heading">
+        <h2>Recent Expenses</h2>
+        <button id="clear-all" class="clear-btn">Clear All</button>
+      </div>
+      <div id="expense-list">
+        <p class="empty">No expenses yet. Add your first record!</p>
+      </div>
+    </section>
+
+    <footer>Built by Ajit Sharma · 2026</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
