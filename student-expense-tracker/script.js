@@ -154,6 +154,8 @@ function updateAnalytics(monthlyExpenses, total) {
   });
 }
 
+/* PREMIUM SIX-MONTH CHART */
+
 function updateChart() {
   const container = document.getElementById("monthly-chart");
   const summary = document.getElementById("chart-summary");
@@ -165,6 +167,7 @@ function updateChart() {
 
   for (let i = 5; i >= 0; i--) {
     const date = new Date(year, month - 1 - i, 1);
+
     const key = date.getFullYear() + "-" +
       String(date.getMonth() + 1).padStart(2, "0");
 
@@ -180,35 +183,52 @@ function updateChart() {
   }
 
   const maximum = Math.max(...months.map(item => item.amount), 1);
+  const highest = Math.max(...months.map(item => item.amount));
+
+  const chartTotal = months.reduce(
+    (sum, item) => sum + item.amount, 0
+  );
 
   months.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "chart-row";
+    const column = document.createElement("div");
+    column.className = "chart-column";
 
-    const label = document.createElement("span");
-    label.className = "chart-month";
-    label.textContent = item.label;
+    if (item.key === selectedMonth()) {
+      column.classList.add("selected-month");
+    }
+
+    if (item.amount === highest && highest > 0) {
+      column.classList.add("highest-month");
+    }
+
+    const amount = document.createElement("span");
+    amount.className = "chart-amount";
+
+    amount.textContent = item.amount >= 1000
+      ? "Rs." + (item.amount / 1000).toFixed(1) + "k"
+      : "Rs." + item.amount;
 
     const track = document.createElement("div");
     track.className = "chart-track";
 
     const fill = document.createElement("div");
     fill.className = "chart-fill";
-    fill.style.width = (item.amount / maximum * 100) + "%";
+
+    fill.style.height =
+      (item.amount / maximum * 100) + "%";
 
     track.appendChild(fill);
 
-    const amount = document.createElement("span");
-    amount.className = "chart-amount";
-    amount.textContent = formatMoney(item.amount);
+    const label = document.createElement("span");
+    label.className = "chart-month";
+    label.textContent = item.label;
 
-    row.append(label, track, amount);
-    container.appendChild(row);
+    column.append(amount, track, label);
+    container.appendChild(column);
   });
 
-  const chartTotal = months.reduce((sum, item) => sum + item.amount, 0);
-  summary.textContent = "Total spending across these 6 months: " +
-    formatMoney(chartTotal);
+  summary.textContent =
+    "6-month spending total: " + formatMoney(chartTotal);
 }
 
 function displayExpenses() {
