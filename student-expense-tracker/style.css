@@ -346,7 +346,7 @@ footer {
   }
 }
 
-/* BUDGET HEALTH DASHBOARD */
+/* BUDGET HEALTH */
 
 #budget-percent {
   color: var(--orange);
@@ -453,66 +453,100 @@ footer {
   color-scheme: dark;
 }
 
-/* SIX MONTH SPENDING CHART */
+/* PREMIUM VERTICAL SPENDING CHART */
 
 .monthly-chart {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  min-height: 190px;
   margin-top: 25px;
+  padding: 20px 10px 12px;
+  background: linear-gradient(180deg, #171f2d, #101620);
+  border: 1px solid var(--border);
+  border-radius: 16px;
 }
 
-.chart-row {
-  display: grid;
-  grid-template-columns: 42px 1fr auto;
+.chart-column {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.chart-amount {
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.chart-track {
+  width: 100%;
+  height: 115px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #252e3d;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.chart-fill {
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  background: linear-gradient(180deg, #ffad70, #ff7028);
+  border-radius: 8px;
+  transition: height .6s ease;
+}
+
+.chart-column.selected-month .chart-fill {
+  background: linear-gradient(180deg, #ffd0a8, #ff7028);
+  box-shadow: 0 0 16px #ff7a3260;
+}
+
+.chart-column.highest-month .chart-amount {
+  color: var(--orange);
 }
 
 .chart-month {
   color: var(--muted);
   font-family: 'DM Mono', monospace;
-  font-size: 12px;
-}
-
-.chart-track {
-  width: 100%;
-  height: 12px;
-  background: #30394a;
-  border-radius: 30px;
-  overflow: hidden;
-}
-
-.chart-fill {
-  height: 100%;
-  min-width: 0;
-  background: linear-gradient(90deg, #ff9b50, #ff7028);
-  border-radius: 30px;
-  transition: width .5s ease;
-}
-
-.chart-amount {
-  color: var(--text);
   font-size: 11px;
-  font-family: 'DM Mono', monospace;
-  white-space: nowrap;
+}
+
+.chart-column.selected-month .chart-month {
+  color: var(--orange);
+  font-weight: 800;
 }
 
 .chart-summary {
   color: var(--muted);
   font-size: 12px;
-  margin-top: 22px;
+  margin-top: 18px;
   padding-top: 15px;
   border-top: 1px solid var(--border);
 }
 
 @media (max-width: 480px) {
-  .chart-row {
-    grid-template-columns: 35px 1fr auto;
-    gap: 8px;
+  .monthly-chart {
+    gap: 6px;
+    padding: 18px 7px 12px;
+  }
+
+  .chart-track {
+    height: 100px;
   }
 
   .chart-amount {
+    font-size: 8px;
+  }
+
+  .chart-month {
     font-size: 10px;
   }
 }
