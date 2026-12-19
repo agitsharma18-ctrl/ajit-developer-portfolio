@@ -1,15 +1,16 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a0f">
   <title>Student Expense Tracker</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app">
+
     <header>
       <a class="logo" href="#">ST<span>.</span></a>
       <span class="tag">STUDENT FINANCE TOOL</span>
@@ -37,6 +38,35 @@
       <div class="card">
         <p>Remaining</p>
         <h2 id="remaining">Rs. 0</h2>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">BUDGET HEALTH</p>
+      <div class="history-heading">
+        <h2>Monthly Overview</h2>
+        <span id="budget-percent">0%</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="budget-progress" class="progress-fill"></div>
+      </div>
+
+      <div class="progress-labels">
+        <span>Spent: <strong id="progress-spent">Rs. 0</strong></span>
+        <span>Budget: <strong id="progress-budget">Rs. 0</strong></span>
+      </div>
+
+      <p id="budget-message" class="budget-message">
+        Set your budget to start tracking.
+      </p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">YOUR SPENDING</p>
+      <h2>Category Analytics</h2>
+      <div id="category-analytics">
+        <p class="empty">Add expenses to see your analytics.</p>
       </div>
     </section>
 
@@ -79,6 +109,7 @@
     </section>
 
     <footer>Built by Ajit Sharma · 2026</footer>
+
   </main>
 
   <script src="script.js"></script>
