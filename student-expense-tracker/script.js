@@ -7,17 +7,42 @@ const totalSpent = document.getElementById("total-spent");
 const remaining = document.getElementById("remaining");
 const clearAllBtn = document.getElementById("clear-all");
 const formMessage = document.getElementById("form-message");
+const monthFilter = document.getElementById("month-filter");
 
 const categories = ["Food", "Transport", "Study", "Personal", "Other"];
 
-let budget = Number(localStorage.getItem("studentBudget")) || 0;
-let expenses = JSON.parse(localStorage.getItem("studentExpenses") || "[]");
+const now = new Date();
+const currentMonth =
+  now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
 
-budgetInput.value = budget || "";
+let expenses = JSON.parse(localStorage.getItem("studentExpenses") || "[]");
+let budgets = JSON.parse(localStorage.getItem("studentBudgets") || "{}");
+
+if (!budgets[currentMonth]) {
+  const oldBudget = Number(localStorage.getItem("studentBudget")) || 0;
+  if (oldBudget > 0) budgets[currentMonth] = oldBudget;
+}
+
+monthFilter.value = currentMonth;
+
+function selectedMonth() {
+  return monthFilter.value || currentMonth;
+}
+
+function getMonthlyExpenses() {
+  return expenses.filter(item =>
+    String(item.date || "").startsWith(selectedMonth())
+  );
+}
+
+function getMonthlyBudget() {
+  return Number(budgets[selectedMonth()]) || 0;
+}
 
 function saveData() {
-  localStorage.setItem("studentBudget", String(budget));
   localStorage.setItem("studentExpenses", JSON.stringify(expenses));
+  localStorage.setItem("studentBudgets", JSON.stringify(budgets));
+  localStorage.setItem("studentBudget", String(getMonthlyBudget()));
 }
 
 function formatMoney(amount) {
@@ -25,7 +50,10 @@ function formatMoney(amount) {
 }
 
 function updateDashboard() {
-  const total = expenses.reduce(
+  const monthlyExpenses = getMonthlyExpenses();
+  const budget = getMonthlyBudget();
+
+  const total = monthlyExpenses.reduce(
     (sum, item) => sum + Number(item.amount || 0), 0
   );
 
@@ -36,13 +64,11 @@ function updateDashboard() {
   remaining.textContent = formatMoney(balance);
   remaining.style.color = balance < 0 ? "#ff656d" : "#35d49a";
 
-  const percentElement = document.getElementById("budget-percent");
+  document.getElementById("budget-percent").textContent =
+    Math.round(percentage) + "%";
+
   const progress = document.getElementById("budget-progress");
 
-  percentElement.textContent = Math.round(percentage) + "%";
-
-  progress.style.display = "block";
-  progress.style.height = "100%";
   progress.style.width = Math.min(percentage, 100) + "%";
   progress.style.background = percentage > 100
     ? "#ff656d"
@@ -58,7 +84,7 @@ function updateDashboard() {
   message.className = "budget-message";
 
   if (budget <= 0) {
-    message.textContent = "Set your monthly budget to start tracking.";
+    message.textContent = "Set a budget for this month to start tracking.";
   } else if (percentage > 100) {
     message.textContent = "Budget exceeded! Review your spending.";
     message.classList.add("warning");
@@ -70,21 +96,22 @@ function updateDashboard() {
     message.classList.add("safe");
   }
 
-  updateAnalytics(total);
+  updateAnalytics(monthlyExpenses, total);
+  updateChart();
 }
 
-function updateAnalytics(total) {
+function updateAnalytics(monthlyExpenses, total) {
   const container = document.getElementById("category-analytics");
   container.innerHTML = "";
 
-  if (expenses.length === 0) {
+  if (monthlyExpenses.length === 0) {
     container.innerHTML =
-      '<p class="empty">Add expenses to see your analytics.</p>';
+      '<p class="empty">No expenses for this month yet.</p>';
     return;
   }
 
   categories.forEach(category => {
-    const amount = expenses
+    const amount = monthlyExpenses
       .filter(item =>
         String(item.category || "").trim().toLowerCase() ===
         category.toLowerCase()
@@ -93,7 +120,7 @@ function updateAnalytics(total) {
 
     if (amount <= 0) return;
 
-    const percentage = total > 0 ? (amount / total) * 100 : 0;
+    const percentage = total > 0 ? amount / total * 100 : 0;
 
     const row = document.createElement("div");
     row.className = "category-row";
@@ -114,8 +141,6 @@ function updateAnalytics(total) {
 
     const fill = document.createElement("div");
     fill.className = "category-fill";
-    fill.style.display = "block";
-    fill.style.height = "100%";
     fill.style.width = percentage + "%";
 
     track.appendChild(fill);
@@ -129,17 +154,77 @@ function updateAnalytics(total) {
   });
 }
 
-function displayExpenses() {
-  expenseList.innerHTML = "";
+function updateChart() {
+  const container = document.getElementById("monthly-chart");
+  const summary = document.getElementById("chart-summary");
 
-  if (expenses.length === 0) {
+  container.innerHTML = "";
+
+  const [year, month] = selectedMonth().split("-").map(Number);
+  const months = [];
+
+  for (let i = 5; i >= 0; i--) {
+    const date = new Date(year, month - 1 - i, 1);
+    const key = date.getFullYear() + "-" +
+      String(date.getMonth() + 1).padStart(2, "0");
+
+    const amount = expenses
+      .filter(item => String(item.date || "").startsWith(key))
+      .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+    months.push({
+      key,
+      label: date.toLocaleDateString("en", { month: "short" }),
+      amount
+    });
+  }
+
+  const maximum = Math.max(...months.map(item => item.amount), 1);
+
+  months.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "chart-row";
+
+    const label = document.createElement("span");
+    label.className = "chart-month";
+    label.textContent = item.label;
+
+    const track = document.createElement("div");
+    track.className = "chart-track";
+
+    const fill = document.createElement("div");
+    fill.className = "chart-fill";
+    fill.style.width = (item.amount / maximum * 100) + "%";
+
+    track.appendChild(fill);
+
+    const amount = document.createElement("span");
+    amount.className = "chart-amount";
+    amount.textContent = formatMoney(item.amount);
+
+    row.append(label, track, amount);
+    container.appendChild(row);
+  });
+
+  const chartTotal = months.reduce((sum, item) => sum + item.amount, 0);
+  summary.textContent = "Total spending across these 6 months: " +
+    formatMoney(chartTotal);
+}
+
+function displayExpenses() {
+  const monthlyExpenses = getMonthlyExpenses();
+
+  expenseList.innerHTML = "";
+  clearAllBtn.textContent = "Clear Month";
+
+  if (monthlyExpenses.length === 0) {
     expenseList.innerHTML =
-      '<p class="empty">No expenses yet. Add your first record!</p>';
+      '<p class="empty">No expenses for this month yet.</p>';
     updateDashboard();
     return;
   }
 
-  [...expenses]
+  [...monthlyExpenses]
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .forEach(expense => {
       const item = document.createElement("div");
@@ -180,6 +265,13 @@ function displayExpenses() {
   updateDashboard();
 }
 
+function loadSelectedMonth() {
+  budgetInput.value = getMonthlyBudget() || "";
+  displayExpenses();
+}
+
+monthFilter.addEventListener("change", loadSelectedMonth);
+
 saveBudgetBtn.addEventListener("click", () => {
   const value = Number(budgetInput.value);
 
@@ -189,7 +281,7 @@ saveBudgetBtn.addEventListener("click", () => {
     return;
   }
 
-  budget = value;
+  budgets[selectedMonth()] = value;
   saveData();
   updateDashboard();
 
@@ -217,57 +309,27 @@ expenseForm.addEventListener("submit", event => {
     date
   });
 
+  monthFilter.value = date.slice(0, 7);
   saveData();
-  displayExpenses();
+  loadSelectedMonth();
   expenseForm.reset();
 
   formMessage.textContent = "Expense added successfully!";
 });
 
 clearAllBtn.addEventListener("click", () => {
-  if (expenses.length === 0) return;
+  const monthlyExpenses = getMonthlyExpenses();
 
-  if (confirm("Are you sure you want to delete all expenses?")) {
-    expenses = [];
+  if (monthlyExpenses.length === 0) return;
+
+  if (confirm("Delete all expenses for this month only?")) {
+    expenses = expenses.filter(item =>
+      !String(item.date || "").startsWith(selectedMonth())
+    );
+
     saveData();
     displayExpenses();
   }
 });
 
-displayExpenses();
-
-/* FIX: BUDGET AND CATEGORY BARS */
-
-.progress-track {
-  display: block !important;
-  width: 100% !important;
-  height: 14px !important;
-  min-height: 14px;
-  background: #30394a !important;
-  border-radius: 30px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  display: block !important;
-  min-height: 14px;
-  background: linear-gradient(90deg, #ff9b50, #ff7028) !important;
-  border-radius: 30px;
-}
-
-.category-track {
-  display: block !important;
-  width: 100% !important;
-  height: 9px !important;
-  min-height: 9px;
-  background: #30394a !important;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.category-fill {
-  display: block !important;
-  min-height: 9px;
-  background: linear-gradient(90deg, #ff9b50, #ff7028) !important;
-  border-radius: 20px;
-}
+loadSelectedMonth();
