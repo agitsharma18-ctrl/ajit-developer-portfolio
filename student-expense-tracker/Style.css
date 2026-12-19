@@ -1,1 +1,257 @@
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080a0f;
+  --panel: #111621;
+  --text: #f4f5f7;
+  --muted: #929baa;
+  --orange: #ff7a32;
+  --border: #252d3b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  padding: 25px 16px;
+}
+
+.app {
+  width: 100%;
+  max-width: 720px;
+  margin: auto;
+}
+
+header,
+.budget-row,
+.history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header {
+  margin-bottom: 65px;
+}
+
+.logo {
+  color: white;
+  font-size: 28px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo span,
+.hero h1 span {
+  color: var(--orange);
+}
+
+.tag,
+.eyebrow {
+  color: var(--orange);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.hero {
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 9vw, 65px);
+  line-height: 1.08;
+  margin: 14px 0;
+  letter-spacing: -2px;
+}
+
+.hero > p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.budget,
+.panel,
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.budget {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+input,
+select {
+  width: 100%;
+  background: #090e17;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 16px;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--orange);
+}
+
+.budget-row {
+  gap: 12px;
+}
+
+.budget-row input {
+  margin: 0;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 19px;
+  background: var(--orange);
+  color: #111;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.card h2 {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.panel {
+  margin-bottom: 16px;
+}
+
+.panel h2 {
+  font-size: 21px;
+  margin: 8px 0 23px;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 15px;
+}
+
+#form-message {
+  color: var(--orange);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.history-heading {
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.history-heading h2 {
+  margin: 0;
+}
+
+.clear-btn {
+  background: transparent;
+  color: #ff7777;
+  border: 1px solid #673838;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 25px 0;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+}
+
+.expense-info strong {
+  display: block;
+  font-size: 14px;
+}
+
+.expense-info small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.expense-right {
+  text-align: right;
+}
+
+.expense-right strong {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+}
+
+.delete-btn {
+  background: transparent;
+  color: #ff7777;
+  padding: 5px;
+  font-size: 11px;
+}
+
+footer {
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  padding: 25px 0;
+}
+
+@media (max-width: 420px) {
+  .budget,
+  .panel,
+  .card {
+    padding: 17px;
+  }
+
+  .card h2 {
+    font-size: 19px;
+  }
+
+  .tag {
+    font-size: 9px;
+  }
+}
