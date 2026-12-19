@@ -16,50 +16,57 @@ let expenses = JSON.parse(localStorage.getItem("studentExpenses") || "[]");
 budgetInput.value = budget || "";
 
 function saveData() {
-  localStorage.setItem("studentBudget", budget);
+  localStorage.setItem("studentBudget", String(budget));
   localStorage.setItem("studentExpenses", JSON.stringify(expenses));
 }
 
 function formatMoney(amount) {
-  return "Rs. " + amount.toLocaleString("en-IN");
+  return "Rs. " + Number(amount).toLocaleString("en-IN");
 }
 
 function updateDashboard() {
-  const total = expenses.reduce((sum, item) => sum + Number(item.amount), 0);
+  const total = expenses.reduce(
+    (sum, item) => sum + Number(item.amount || 0), 0
+  );
+
   const balance = budget - total;
+  const percentage = budget > 0 ? (total / budget) * 100 : 0;
 
   totalSpent.textContent = formatMoney(total);
   remaining.textContent = formatMoney(balance);
   remaining.style.color = balance < 0 ? "#ff656d" : "#35d49a";
 
-  const percentage = budget > 0 ? (total / budget) * 100 : 0;
+  const percentElement = document.getElementById("budget-percent");
   const progress = document.getElementById("budget-progress");
 
-  document.getElementById("budget-percent").textContent =
-    budget > 0 ? Math.round(percentage) + "%" : "0%";
+  percentElement.textContent = Math.round(percentage) + "%";
 
+  progress.style.display = "block";
+  progress.style.height = "100%";
   progress.style.width = Math.min(percentage, 100) + "%";
   progress.style.background = percentage > 100
     ? "#ff656d"
     : "linear-gradient(90deg, #ff9b50, #ff7028)";
 
-  document.getElementById("progress-spent").textContent = formatMoney(total);
-  document.getElementById("progress-budget").textContent = formatMoney(budget);
+  document.getElementById("progress-spent").textContent =
+    formatMoney(total);
+
+  document.getElementById("progress-budget").textContent =
+    formatMoney(budget);
 
   const message = document.getElementById("budget-message");
-
   message.className = "budget-message";
 
   if (budget <= 0) {
     message.textContent = "Set your monthly budget to start tracking.";
   } else if (percentage > 100) {
-    message.textContent = "⚠️ Budget exceeded! Review your spending.";
+    message.textContent = "Budget exceeded! Review your spending.";
     message.classList.add("warning");
   } else if (percentage >= 80) {
-    message.textContent = "⚠️ Careful! You've used most of your budget.";
+    message.textContent = "Careful! You've used most of your budget.";
     message.classList.add("warning");
   } else {
-    message.textContent = "✓ You're managing your budget well!";
+    message.textContent = "You're managing your budget well!";
     message.classList.add("safe");
   }
 
@@ -78,10 +85,13 @@ function updateAnalytics(total) {
 
   categories.forEach(category => {
     const amount = expenses
-      .filter(item => item.category === category)
-      .reduce((sum, item) => sum + Number(item.amount), 0);
+      .filter(item =>
+        String(item.category || "").trim().toLowerCase() ===
+        category.toLowerCase()
+      )
+      .reduce((sum, item) => sum + Number(item.amount || 0), 0);
 
-    if (amount === 0) return;
+    if (amount <= 0) return;
 
     const percentage = total > 0 ? (amount / total) * 100 : 0;
 
@@ -94,16 +104,18 @@ function updateAnalytics(total) {
     const name = document.createElement("span");
     name.textContent = category;
 
-    const value = document.createElement("span");
-    value.textContent = Math.round(percentage) + "%";
+    const percent = document.createElement("span");
+    percent.textContent = Math.round(percentage) + "%";
 
-    heading.append(name, value);
+    heading.append(name, percent);
 
     const track = document.createElement("div");
     track.className = "category-track";
 
     const fill = document.createElement("div");
     fill.className = "category-fill";
+    fill.style.display = "block";
+    fill.style.height = "100%";
     fill.style.width = percentage + "%";
 
     track.appendChild(fill);
@@ -148,7 +160,7 @@ function displayExpenses() {
       right.className = "expense-right";
 
       const amount = document.createElement("strong");
-      amount.textContent = formatMoney(Number(expense.amount));
+      amount.textContent = formatMoney(expense.amount);
 
       const deleteButton = document.createElement("button");
       deleteButton.className = "delete-btn";
@@ -171,7 +183,8 @@ function displayExpenses() {
 saveBudgetBtn.addEventListener("click", () => {
   const value = Number(budgetInput.value);
 
-  if (budgetInput.value.trim() === "" || !Number.isFinite(value) || value < 0) {
+  if (budgetInput.value.trim() === "" ||
+      !Number.isFinite(value) || value < 0) {
     alert("Please enter a valid budget.");
     return;
   }
@@ -179,6 +192,7 @@ saveBudgetBtn.addEventListener("click", () => {
   budget = value;
   saveData();
   updateDashboard();
+
   alert("Monthly budget saved!");
 });
 
@@ -186,8 +200,7 @@ expenseForm.addEventListener("submit", event => {
   event.preventDefault();
 
   const title = document.getElementById("title").value.trim();
-  const amountInput = document.getElementById("amount");
-  const amount = Number(amountInput.value);
+  const amount = Number(document.getElementById("amount").value);
   const category = document.getElementById("category").value;
   const date = document.getElementById("date").value;
 
@@ -208,7 +221,7 @@ expenseForm.addEventListener("submit", event => {
   displayExpenses();
   expenseForm.reset();
 
-  formMessage.textContent = "✓ Expense added successfully!";
+  formMessage.textContent = "Expense added successfully!";
 });
 
 clearAllBtn.addEventListener("click", () => {
