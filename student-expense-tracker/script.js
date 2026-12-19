@@ -154,7 +154,7 @@ function updateAnalytics(monthlyExpenses, total) {
   });
 }
 
-/* PREMIUM SIX-MONTH CHART */
+/* SIX-MONTH VERTICAL SPENDING CHART */
 
 function updateChart() {
   const container = document.getElementById("monthly-chart");
@@ -214,8 +214,12 @@ function updateChart() {
     const fill = document.createElement("div");
     fill.className = "chart-fill";
 
-    fill.style.height =
-      (item.amount / maximum * 100) + "%";
+    // FIX: Use pixel height so bars display reliably.
+    const barHeight = item.amount > 0
+      ? Math.max(5, (item.amount / maximum) * 100)
+      : 0;
+
+    fill.style.height = barHeight + "px";
 
     track.appendChild(fill);
 
