@@ -235,3 +235,39 @@ clearAllBtn.addEventListener("click", () => {
 });
 
 displayExpenses();
+
+/* FIX: BUDGET AND CATEGORY BARS */
+
+.progress-track {
+  display: block !important;
+  width: 100% !important;
+  height: 14px !important;
+  min-height: 14px;
+  background: #30394a !important;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block !important;
+  min-height: 14px;
+  background: linear-gradient(90deg, #ff9b50, #ff7028) !important;
+  border-radius: 30px;
+}
+
+.category-track {
+  display: block !important;
+  width: 100% !important;
+  height: 9px !important;
+  min-height: 9px;
+  background: #30394a !important;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.category-fill {
+  display: block !important;
+  min-height: 9px;
+  background: linear-gradient(90deg, #ff9b50, #ff7028) !important;
+  border-radius: 20px;
+}
