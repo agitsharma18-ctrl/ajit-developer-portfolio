@@ -3,11 +3,14 @@
 
 :root {
   --bg: #080a0f;
-  --panel: #111621;
-  --text: #f4f5f7;
-  --muted: #929baa;
+  --panel: #111722;
+  --panel2: #171f2d;
+  --text: #f5f6fa;
+  --muted: #8d99aa;
   --orange: #ff7a32;
-  --border: #252d3b;
+  --border: #273142;
+  --green: #35d49a;
+  --red: #ff656d;
 }
 
 * {
@@ -17,15 +20,19 @@
 }
 
 body {
-  background: var(--bg);
+  min-height: 100vh;
+  padding: 35px 18px;
   color: var(--text);
   font-family: 'Manrope', sans-serif;
-  padding: 25px 16px;
+  background:
+    radial-gradient(ellipse at 10% 0%, #382013 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 70%, #142333 0%, transparent 35%),
+    var(--bg);
 }
 
 .app {
   width: 100%;
-  max-width: 720px;
+  max-width: 760px;
   margin: auto;
 }
 
@@ -38,14 +45,15 @@ header,
 }
 
 header {
-  margin-bottom: 65px;
+  margin-bottom: 75px;
 }
 
 .logo {
   color: white;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 800;
   text-decoration: none;
+  letter-spacing: -2px;
 }
 
 .logo span,
@@ -57,44 +65,52 @@ header {
 .eyebrow {
   color: var(--orange);
   font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 1.5px;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 .hero {
-  margin-bottom: 35px;
+  margin-bottom: 38px;
 }
 
 .hero h1 {
-  font-size: clamp(40px, 9vw, 65px);
+  font-size: clamp(42px, 9vw, 70px);
   line-height: 1.08;
-  margin: 14px 0;
-  letter-spacing: -2px;
+  letter-spacing: -3px;
+  margin: 16px 0;
 }
 
 .hero > p:last-child {
   color: var(--muted);
   font-size: 14px;
+  line-height: 1.8;
 }
 
 .budget,
 .panel,
 .card {
-  background: var(--panel);
+  background: linear-gradient(145deg, #151d29, #0f141e);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 22px;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 15px 40px #00000025;
 }
 
 .budget {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  transition: border-color .25s;
+}
+
+.budget:focus-within {
+  border-color: #ff7a3266;
 }
 
 label {
   display: block;
-  font-size: 13px;
   color: var(--muted);
-  margin-bottom: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
 }
 
 input,
@@ -103,17 +119,19 @@ select {
   background: #090e17;
   color: white;
   border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 13px;
+  border-radius: 11px;
+  padding: 14px;
   font: inherit;
   font-size: 14px;
   outline: none;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  transition: .25s;
 }
 
 input:focus,
 select:focus {
   border-color: var(--orange);
+  box-shadow: 0 0 0 3px #ff7a3218;
 }
 
 .budget-row {
@@ -126,49 +144,82 @@ select:focus {
 
 button {
   border: none;
-  border-radius: 9px;
-  padding: 12px 19px;
-  background: var(--orange);
-  color: #111;
+  border-radius: 11px;
+  padding: 13px 20px;
+  background: linear-gradient(135deg, #ff984e, #ff7028);
+  color: #15100d;
   font-weight: 800;
   cursor: pointer;
   font-family: inherit;
+  transition: transform .2s, box-shadow .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px #ff7a3240;
+}
+
+button:active {
+  transform: scale(.97);
 }
 
 .summary {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-bottom: 16px;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s, border-color .25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #ff7a3270;
+}
+
+.card:first-child {
+  background: linear-gradient(135deg, #282018, #151922);
+}
+
+.card:last-child {
+  background: linear-gradient(135deg, #152921, #111722);
 }
 
 .card p {
   color: var(--muted);
   font-size: 12px;
-  margin-bottom: 12px;
+  font-weight: 600;
+  margin-bottom: 15px;
 }
 
 .card h2 {
-  font-size: 23px;
+  font-size: clamp(19px, 4vw, 27px);
   overflow-wrap: anywhere;
+  font-weight: 800;
 }
 
 .panel {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .panel h2 {
-  font-size: 21px;
-  margin: 8px 0 23px;
+  font-size: 23px;
+  letter-spacing: -.8px;
+  margin: 9px 0 25px;
 }
 
 .add-btn {
   width: 100%;
-  padding: 15px;
+  padding: 16px;
+  font-size: 14px;
 }
 
 #form-message {
-  color: var(--orange);
+  color: var(--green);
   font-size: 12px;
   margin-top: 12px;
 }
@@ -183,18 +234,23 @@ button {
 }
 
 .clear-btn {
-  background: transparent;
-  color: #ff7777;
-  border: 1px solid #673838;
-  padding: 9px 12px;
-  font-size: 12px;
+  background: #321b20;
+  color: #ff858b;
+  border: 1px solid #643039;
+  padding: 9px 13px;
+  font-size: 11px;
+}
+
+.clear-btn:hover {
+  background: #54252b;
+  box-shadow: none;
 }
 
 .empty {
   color: var(--muted);
   font-size: 13px;
   text-align: center;
-  padding: 25px 0;
+  padding: 30px 0;
 }
 
 .expense-item {
@@ -202,13 +258,15 @@ button {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 15px 0;
+  padding: 17px 0;
   border-top: 1px solid var(--border);
+  animation: appear .3s ease;
 }
 
 .expense-info strong {
   display: block;
   font-size: 14px;
+  margin-bottom: 5px;
 }
 
 .expense-info small {
@@ -224,34 +282,66 @@ button {
   display: block;
   font-family: 'DM Mono', monospace;
   font-size: 13px;
+  margin-bottom: 5px;
 }
 
 .delete-btn {
   background: transparent;
-  color: #ff7777;
+  color: var(--red);
   padding: 5px;
   font-size: 11px;
+}
+
+.delete-btn:hover {
+  box-shadow: none;
+  background: #ff656d15;
 }
 
 footer {
   color: var(--muted);
   text-align: center;
   font-size: 11px;
-  padding: 25px 0;
+  padding: 30px 0;
+  letter-spacing: .5px;
 }
 
-@media (max-width: 420px) {
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 22px 13px;
+  }
+
+  header {
+    margin-bottom: 55px;
+  }
+
   .budget,
   .panel,
   .card {
-    padding: 17px;
+    padding: 18px;
+    border-radius: 16px;
   }
 
-  .card h2 {
-    font-size: 19px;
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .summary {
+    gap: 10px;
   }
 
   .tag {
-    font-size: 9px;
+    font-size: 8px;
+    letter-spacing: 1px;
   }
 }
