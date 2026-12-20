@@ -1,10 +1,8 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
   --bg: #090b10;
   --panel: #111620;
-  --panel2: #151c28;
   --border: #222b39;
   --text: #f4f5f7;
   --muted: #858d9b;
@@ -70,14 +68,18 @@ button {
   display: grid;
   place-items: center;
   border-radius: 10px;
-  font-size: 21px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -1px;
 }
 
-.orange, .brand .orange {
+.orange {
   color: var(--orange);
 }
 
-.side-label, .section-kicker, .top-label {
+.side-label,
+.section-kicker,
+.top-label {
   color: var(--muted);
   font: 10px 'DM Mono', monospace;
   letter-spacing: 1.5px;
@@ -101,18 +103,15 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
-  text-align: left;
+  text-decoration: none;
   font-size: 13px;
 }
 
-.nav-item.active, .nav-item:hover {
+.nav-item.active,
+.nav-item:hover {
   color: var(--orange);
   background: #211a17;
   border-color: #39251d;
-}
-
-.nav-item > span:first-child {
-  font-size: 17px;
 }
 
 .nav-count {
@@ -142,7 +141,8 @@ button {
   margin-bottom: 6px;
 }
 
-.focus-card p, .sidebar-footer {
+.focus-card p,
+.sidebar-footer {
   font-size: 11px;
   color: var(--muted);
   line-height: 1.7;
@@ -173,10 +173,6 @@ button {
   font-size: 27px;
   margin-top: 8px;
   letter-spacing: -1px;
-}
-
-.topbar h1 span {
-  color: var(--orange);
 }
 
 .date-display {
@@ -332,7 +328,8 @@ button {
   margin-top: 8px;
 }
 
-.add-button, .save-button {
+.add-button,
+.save-button {
   border: 0;
   color: #17110d;
   font-weight: 800;
@@ -343,7 +340,8 @@ button {
   box-shadow: 0 5px 20px #ff762d22;
 }
 
-.add-button:hover, .save-button:hover {
+.add-button:hover,
+.save-button:hover {
   filter: brightness(1.1);
   transform: translateY(-1px);
 }
@@ -371,7 +369,8 @@ button {
   font-size: 11px;
 }
 
-.filter-btn.active, .filter-btn:hover {
+.filter-btn.active,
+.filter-btn:hover {
   color: var(--orange);
   border-color: #65402a;
   background: #241a16;
@@ -388,7 +387,8 @@ button {
   font-size: 11px;
 }
 
-input:focus, select:focus {
+input:focus,
+select:focus {
   border-color: var(--orange) !important;
 }
 
@@ -460,7 +460,8 @@ input:focus, select:focus {
   font: 10px 'DM Mono', monospace;
 }
 
-.priority, .subject-tag {
+.priority,
+.subject-tag {
   padding: 4px 7px;
   border-radius: 5px;
   font-size: 9px;
@@ -606,7 +607,8 @@ input:focus, select:focus {
   margin-top: 7px;
 }
 
-.modal input, .modal select {
+.modal input,
+.modal select {
   width: 100%;
   padding: 12px;
   color: var(--text);
@@ -661,7 +663,8 @@ input:focus, select:focus {
     margin-bottom: 15px;
   }
 
-  .sidebar > .side-label, .sidebar-bottom {
+  .side-label,
+  .sidebar-bottom {
     display: none;
   }
 
@@ -749,41 +752,5 @@ input:focus, select:focus {
 
   .footer {
     font-size: 8px;
-  }
-}
-
-/* AJ PERSONAL BRAND LOGO */
-
-.brand-icon {
-  padding: 0;
-  overflow: hidden;
-  background: transparent;
-}
-
-.brand-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.welcome-symbol {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.welcome-symbol img {
-  width: 105px;
-  height: 105px;
-  object-fit: contain;
-  border-radius: 22px;
-  filter: drop-shadow(0 8px 20px #ff762d44);
-}
-
-@media (max-width: 650px) {
-  .welcome-symbol img {
-    width: 65px;
-    height: 65px;
   }
 }
