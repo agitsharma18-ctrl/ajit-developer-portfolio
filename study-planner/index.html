@@ -3,197 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080a0f">
+  <meta name="theme-color" content="#090b10">
   <title>Study Planner | AJ</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="app-container">
+<div class="app-shell">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <a class="brand" href="#">
-        <span class="brand-icon">
-          <img src="assets/aj-logo.svg" alt="AJ Logo">
-        </span>
-        <span>STUDY<span class="orange">PLANNER</span></span>
+  <aside class="sidebar">
+    <a class="brand" href="#">
+      <span class="brand-icon">AJ</span>
+      <span>STUDY<span class="orange">PLANNER</span></span>
+    </a>
+
+    <p class="side-label">WORKSPACE</p>
+
+    <nav class="navigation">
+      <a href="#" class="nav-item active">
+        <span>▦</span> Dashboard
       </a>
+      <a href="#tasks" class="nav-item">
+        <span>☷</span> My Tasks
+        <span class="nav-count" id="allCount">0</span>
+      </a>
+    </nav>
 
-      <div class="sidebar-section">
-        <p class="sidebar-label">WORKSPACE</p>
-        <a href="#" class="nav-item active">▦ Dashboard</a>
-        <a href="#task-section" class="nav-item">☷ My Tasks</a>
+    <div class="sidebar-bottom">
+      <div class="focus-card">
+        <div class="focus-icon">✦</div>
+        <h3>Stay Focused</h3>
+        <p>Small steps every day lead to big achievements.</p>
+      </div>
+      <div class="sidebar-footer">PERSONAL WORKSPACE · AJ</div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="top-label">YOUR PERSONAL WORKSPACE</p>
+        <h1>Study Dashboard</h1>
+      </div>
+      <div class="date-display" id="todayDate"></div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="welcome-label">WELCOME BACK 👋</p>
+        <h2>Plan your work.<br><span>Achieve your goals.</span></h2>
+        <p>Stay organized, manage your studies and make every day productive.</p>
+      </div>
+      <div class="welcome-symbol">✦</div>
+    </section>
+
+    <section class="stats-grid">
+
+      <div class="stat-card highlight-stat">
+        <div class="stat-heading">TOTAL TASKS <span>▤</span></div>
+        <div class="stat-value" id="totalTasks">0</div>
+        <div class="stat-caption">All your study tasks</div>
       </div>
 
-      <div class="sidebar-footer">
-        <div class="profile">
-          <div class="profile-avatar">AJ</div>
-          <div>
-            <strong>AJ Student</strong>
-            <small>Personal Workspace</small>
-          </div>
-        </div>
+      <div class="stat-card">
+        <div class="stat-heading">COMPLETED <span>✓</span></div>
+        <div class="stat-value" id="completedTasks">0</div>
+        <div class="stat-caption">Tasks successfully done</div>
       </div>
-    </aside>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
+      <div class="stat-card">
+        <div class="stat-heading">PENDING <span>◷</span></div>
+        <div class="stat-value" id="pendingTasks">0</div>
+        <div class="stat-caption">Tasks waiting for you</div>
+      </div>
 
-      <header class="topbar">
+      <div class="stat-card">
+        <div class="stat-heading">PRODUCTIVITY <span>↗</span></div>
+        <div class="stat-value" id="productivity">0%</div>
+        <div class="stat-caption">Your completion rate</div>
+      </div>
+
+    </section>
+
+    <section class="progress-panel">
+      <div class="progress-heading">
         <div>
-          <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
-          <h1>Study Dashboard</h1>
+          <p class="section-kicker">YOUR PERFORMANCE</p>
+          <h3>Study Progress</h3>
         </div>
-        <div class="today-date" id="todayDate"></div>
-      </header>
+        <strong id="productivity">0%</strong>
+      </div>
 
-      <!-- WELCOME SECTION -->
-      <section class="welcome-card">
-        <div class="welcome-content">
-          <p class="eyebrow">WELCOME BACK 👋</p>
-          <h2>Plan your work.<br><span class="orange">Achieve your goals.</span></h2>
-          <p>Stay organized, manage your studies and make every day productive.</p>
-          <a href="#task-section" class="welcome-button">Manage Tasks →</a>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <p id="progressMessage">Start with your first task today.</p>
+    </section>
+
+    <section class="tasks-section" id="tasks">
+
+      <div class="tasks-heading">
+        <div>
+          <p class="section-kicker">STAY PRODUCTIVE</p>
+          <h2>My Study Tasks</h2>
         </div>
+        <button class="add-button" id="openModal">+ Add New Task</button>
+      </div>
 
-        <div class="welcome-symbol">
-          <img src="assets/aj-logo.svg" alt="AJ Brand Logo">
-        </div>
-      </section>
-
-      <!-- STATISTICS -->
-      <section class="stats-grid">
-
-        <div class="stat-card">
-          <div class="stat-top">
-            <span>Total Tasks</span>
-            <span class="stat-icon">▤</span>
-          </div>
-          <h2 id="totalTasks">0</h2>
-          <p>All your study tasks</p>
+      <div class="toolbar">
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
         </div>
 
-        <div class="stat-card">
-          <div class="stat-top">
-            <span>Completed</span>
-            <span class="stat-icon">✓</span>
-          </div>
-          <h2 id="completedTasks">0</h2>
-          <p>Tasks successfully done</p>
+        <input type="text" id="searchInput" placeholder="Search tasks...">
+      </div>
+
+      <div class="task-list" id="taskList"></div>
+
+    </section>
+
+    <footer class="footer">
+      <p>Designed with <span class="orange">♥</span> by AJ</p>
+      <p>Study Planner · Stay Focused. Keep Growing.</p>
+    </footer>
+
+  </main>
+</div>
+
+<!-- TASK MODAL -->
+<div class="modal-overlay" id="taskModal">
+  <div class="modal">
+
+    <div class="modal-heading">
+      <div>
+        <p class="section-kicker">TASK MANAGEMENT</p>
+        <h2 id="modalTitle">Create a task</h2>
+      </div>
+      <button class="close-button" id="closeModal" type="button">×</button>
+    </div>
+
+    <form id="taskForm">
+
+      <label for="taskTitle">Task Title</label>
+      <input type="text" id="taskTitle" placeholder="What do you need to study?" required>
+
+      <label for="taskSubject">Subject</label>
+      <input type="text" id="taskSubject" placeholder="e.g. Programming" required>
+
+      <div class="form-row">
+        <div>
+          <label for="taskPriority">Priority</label>
+          <select id="taskPriority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
         </div>
 
-        <div class="stat-card">
-          <div class="stat-top">
-            <span>Pending</span>
-            <span class="stat-icon">◷</span>
-          </div>
-          <h2 id="pendingTasks">0</h2>
-          <p>Tasks waiting for you</p>
+        <div>
+          <label for="taskDate">Deadline</label>
+          <input type="date" id="taskDate" required>
         </div>
+      </div>
 
-        <div class="stat-card">
-          <div class="stat-top">
-            <span>Productivity</span>
-            <span class="stat-icon">↗</span>
-          </div>
-          <h2 id="productivity">0%</h2>
-          <p>Your completion rate</p>
-        </div>
+      <button type="submit" class="save-button" id="saveTask">
+        Save Task →
+      </button>
 
-      </section>
-
-      <!-- PROGRESS -->
-      <section class="progress-card">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">YOUR PERFORMANCE</p>
-            <h3>Study Progress</h3>
-          </div>
-          <strong id="progressPercent">0%</strong>
-        </div>
-
-        <div class="progress-track">
-          <div class="progress-fill" id="progressBar"></div>
-        </div>
-        <p class="progress-description" id="progressText">Start adding tasks to track your progress.</p>
-      </section>
-
-      <!-- TASK SECTION -->
-      <section class="task-section" id="task-section">
-
-        <div class="section-heading task-heading">
-          <div>
-            <p class="eyebrow">STAY PRODUCTIVE</p>
-            <h3>My Study Tasks</h3>
-          </div>
-          <button class="primary-button" id="addTaskBtn">+ Add New Task</button>
-        </div>
-
-        <!-- SEARCH AND FILTER -->
-        <div class="task-controls">
-          <input type="text" id="searchInput" placeholder="Search your tasks...">
-
-          <div class="filter-buttons">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="pending">Pending</button>
-            <button class="filter-btn" data-filter="completed">Completed</button>
-          </div>
-        </div>
-
-        <!-- TASK FORM -->
-        <form class="task-form" id="taskForm" hidden>
-
-          <h3 id="formTitle">Create New Task</h3>
-
-          <label for="taskTitle">Task Title</label>
-          <input type="text" id="taskTitle" placeholder="What do you need to study?" required>
-
-          <div class="form-row">
-            <div>
-              <label for="taskSubject">Subject</label>
-              <input type="text" id="taskSubject" placeholder="e.g. Mathematics" required>
-            </div>
-
-            <div>
-              <label for="taskPriority">Priority</label>
-              <select id="taskPriority">
-                <option value="Low">Low</option>
-                <option value="Medium" selected>Medium</option>
-                <option value="High">High</option>
-              </select>
-            </div>
-          </div>
-
-          <label for="taskDeadline">Deadline</label>
-          <input type="date" id="taskDeadline" required>
-
-          <div class="form-actions">
-            <button type="button" class="secondary-button" id="cancelTaskBtn">Cancel</button>
-            <button type="submit" class="primary-button" id="saveTaskBtn">Save Task</button>
-          </div>
-
-        </form>
-
-        <!-- TASK LIST -->
-        <div class="task-list" id="taskList">
-          <div class="empty-state">
-            <div class="empty-icon">☷</div>
-            <h3>No tasks yet</h3>
-            <p>Add your first study task to get started.</p>
-          </div>
-        </div>
-
-      </section>
-
-      <footer class="footer">
-        <p>Designed with <span class="orange">♥</span> by AJ</p>
-        <p>Study Planner · Stay Focused. Keep Growing.</p>
-      </footer>
-
-    </main>
+    </form>
   </div>
+</div>
 
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
