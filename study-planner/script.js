@@ -69,7 +69,7 @@ function updateStats() {
   $("productivity").textContent = percent + "%";
   $("allCount").textContent = total;
 
-  $("progressText").textContent = percent + "%";
+  $("progresspercent").textContent = percent + "%";
   $("progressFill").style.width = percent + "%";
 
   if (!total) {
